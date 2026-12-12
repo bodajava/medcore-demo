@@ -19,5 +19,10 @@ function copyDir(src, dest) {
   }
 }
 
-copyDir(path.join(process.cwd(), '.next', 'static'), path.join(process.cwd(), '.next', 'standalone', '.next', 'static'));
-copyDir(path.join(process.cwd(), 'public'), path.join(process.cwd(), '.next', 'standalone', 'public'));
+const standaloneDir = path.join(process.cwd(), '.next', 'standalone');
+if (process.env.VERCEL || !fs.existsSync(standaloneDir)) {
+  process.exit(0);
+}
+
+copyDir(path.join(process.cwd(), '.next', 'static'), path.join(standaloneDir, '.next', 'static'));
+copyDir(path.join(process.cwd(), 'public'), path.join(standaloneDir, 'public'));

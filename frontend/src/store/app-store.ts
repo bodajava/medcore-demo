@@ -1,8 +1,41 @@
 import { create } from 'zustand'
-import { persist, createJSONStorage } from 'zustand/middleware'
+import { persist, createJSONStorage, type StateStorage } from 'zustand/middleware'
 import { toast } from 'sonner'
 import { IS_DEMO_MODE } from '@/lib/demo-mode'
 import { ALL_DEMO_PERMISSIONS, DEMO_BRANCHES, DEMO_COMPANY, DEMO_IDS } from '@/lib/demo/medcore-dataset'
+
+const noopStorage: StateStorage = {
+  getItem: () => null,
+  setItem: () => {},
+  removeItem: () => {},
+}
+
+const safeBrowserStorage: StateStorage = {
+  getItem: (name) => {
+    if (typeof window === 'undefined') return null
+    try {
+      return window.localStorage.getItem(name)
+    } catch {
+      return null
+    }
+  },
+  setItem: (name, value) => {
+    if (typeof window === 'undefined') return
+    try {
+      window.localStorage.setItem(name, value)
+    } catch {
+      // ignore storage errors in restricted contexts
+    }
+  },
+  removeItem: (name) => {
+    if (typeof window === 'undefined') return
+    try {
+      window.localStorage.removeItem(name)
+    } catch {
+      // ignore storage errors in restricted contexts
+    }
+  },
+}
 
 export type PageKey =
   | 'dashboard'
@@ -332,7 +365,7 @@ export const useAppStore = create<AppState>()(
     {
       name: 'medcore-ui',
       partialize: (state) => ({ language: state.language, dir: state.dir }),
-      storage: createJSONStorage(() => localStorage),
+      storage: createJSONStorage(() => (typeof window === 'undefined' ? noopStorage : safeBrowserStorage)),
     },
   ),
 )

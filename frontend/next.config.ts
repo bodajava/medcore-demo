@@ -1,9 +1,10 @@
 import path from "path";
 import type { NextConfig } from "next";
 
+const isVercel = Boolean(process.env.VERCEL);
+
 const nextConfig: NextConfig = {
-  output: "standalone",
-  outputFileTracingRoot: path.join(__dirname),
+  ...(isVercel ? {} : { output: "standalone", outputFileTracingRoot: path.join(__dirname) }),
   reactStrictMode: false,
   allowedDevOrigins: ['127.0.0.1', 'localhost', 'frontend'],
 };
