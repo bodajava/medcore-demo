@@ -1,0 +1,268 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Company {
+  id           String   @id @default(cuid())
+  name         String
+  logo         String?
+  country      String
+  language     String   @default("en")
+  currency     String   @default("USD")
+  timezone     String   @default("UTC")
+  taxSystem    String?
+  fiscalYear   String?
+  type         String   @default("clinic")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  branches     Branch[]
+  patients     Patient[]
+  doctors      Doctor[]
+  employees    Employee[]
+  appointments Appointment[]
+  prescriptions Prescription[]
+  invoices     Invoice[]
+  labTests     LabTest[]
+  rooms        Room[]
+}
+
+model Branch {
+  id         String   @id @default(cuid())
+  companyId  String
+  name       String
+  address    String
+  phone      String
+  email      String?
+  company    Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model Patient {
+  id               String   @id @default(cuid())
+  companyId        String
+  nationalId       String?
+  name             String
+  nameAr           String?
+  email            String?
+  phone            String
+  gender           String   @default("male")
+  dob              String?
+  bloodType        String?
+  insurance        String?
+  insuranceProvider String?
+  status           String   @default("active")
+  address          String?
+  allergies        String   @default("[]")
+  chronicDiseases  String   @default("[]")
+  emergencyContact String?
+  balance          Float    @default(0)
+  notes            String?
+  company          Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  appointments     Appointment[]
+  prescriptions    Prescription[]
+  invoices         Invoice[]
+  labTests         LabTest[]
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
+
+model Doctor {
+  id         String   @id @default(cuid())
+  companyId  String
+  name       String
+  nameAr     String?
+  email      String?
+  phone      String
+  specialty  String
+  department String
+  licenseNo  String?
+  education  String?
+  fee        Float    @default(0)
+  status     String   @default("available")
+  rating     Float    @default(0)
+  experience Int      @default(0)
+  schedule   String   @default("[]")
+  company    Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  appointments Appointment[]
+  prescriptions Prescription[]
+  labTests     LabTest[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Employee {
+  id         String   @id @default(cuid())
+  companyId  String
+  name       String
+  email      String?
+  phone      String
+  role       String
+  department String
+  status     String   @default("active")
+  salary     Float    @default(0)
+  joinDate   String?
+  company    Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model Appointment {
+  id         String   @id @default(cuid())
+  companyId  String
+  patientId  String
+  doctorId   String
+  date       String
+  time       String
+  duration   Int      @default(30)
+  status     String   @default("scheduled")
+  type       String   @default("consultation")
+  notes      String?
+  room       String?
+  patient    Patient  @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  doctor     Doctor   @relation(fields: [doctorId], references: [id], onDelete: Cascade)
+  company    Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model Prescription {
+  id         String   @id @default(cuid())
+  companyId  String
+  patientId  String
+  doctorId   String
+  date       String
+  medications String @default("[]")
+  notes      String?
+  status     String   @default("active")
+  patient    Patient  @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  doctor     Doctor   @relation(fields: [doctorId], references: [id], onDelete: Cascade)
+  company    Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model Invoice {
+  id               String   @id @default(cuid())
+  companyId        String
+  patientId        String
+  date             String
+  amount           Float
+  paid             Float    @default(0)
+  status           String   @default("pending")
+  paymentMethod    String   @default("cash")
+  insuranceProvider String?
+  items            String   @default("[]")
+  patient          Patient  @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  company          Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
+
+model LabTest {
+  id          String    @id @default(cuid())
+  companyId   String
+  patientId   String
+  doctorId    String
+  testName    String
+  category    String
+  status      String    @default("ordered")
+  priority    String    @default("routine")
+  orderedDate String
+  completedDate String?
+  results     String    @default("[]")
+  patient     Patient   @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  doctor      Doctor    @relation(fields: [doctorId], references: [id], onDelete: Cascade)
+  company     Company   @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model Room {
+  id         String   @id @default(cuid())
+  companyId  String
+  name       String
+  type       String
+  floor      Int      @default(1)
+  bedCount   Int      @default(1)
+  rate       Float    @default(0)
+  status     String   @default("available")
+  company    Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model Medicine {
+  id         String   @id @default(cuid())
+  name       String
+  genericName String
+  category   String
+  dosageForm String
+  strength   String
+  stock      Int      @default(0)
+  minStock   Int      @default(0)
+  price      Float    @default(0)
+  batchNo    String?
+  expiryDate String?
+  supplier   String?
+  status     String   @default("in-stock")
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model Role {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  nameAr      String?
+  description String?
+  permissions String   @default("[]")
+  users       User[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model User {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  password      String
+  name          String
+  nameAr        String?
+  phone         String?
+  avatar        String?
+  role          String    @default("staff")
+  roleId        String?
+  roleObj       Role?     @relation(fields: [roleId], references: [id], onDelete: SetNull)
+  status        String    @default("active")
+  lastLogin     DateTime?
+  preferences   String    @default("{}")
+  auditLogs     AuditLog[]
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  type      String
+  title     String
+  message   String
+  read      Boolean  @default(false)
+  link      String?
+  createdAt DateTime @default(now())
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  action    String
+  entity    String
+  entityId  String?
+  details   String?
+  ip        String?
+  createdAt DateTime @default(now())
+}

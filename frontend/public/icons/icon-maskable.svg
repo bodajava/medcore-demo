@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#038387"/>
+      <stop offset="100%" style="stop-color:#026a6e"/>
+    </linearGradient>
+  </defs>
+  <!-- Full bleed background for maskable -->
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <!-- Safe zone: content within 80% center (409x409) -->
+  <g transform="translate(256 256)">
+    <!-- Pulse line -->
+    <path d="M -120 0 L -70 0 L -40 -60 L -15 70 L 10 -35 L 35 25 L 70 0 L 120 0"
+          stroke="white" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Medical cross -->
+    <g transform="translate(100 -100) scale(0.7)">
+      <rect x="-13" y="-45" width="26" height="90" rx="5" fill="white" opacity="0.95"/>
+      <rect x="-45" y="-13" width="90" height="26" rx="5" fill="white" opacity="0.95"/>
+    </g>
+  </g>
+</svg>

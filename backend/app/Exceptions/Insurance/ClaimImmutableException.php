@@ -1,0 +1,15 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Exceptions\Insurance;
+
+use Symfony\Component\HttpKernel\Exception\HttpException;
+
+class ClaimImmutableException extends HttpException
+{
+    public function __construct(string $message = 'Submitted insurance claims are immutable and cannot be mutated.', ?\Throwable $previous = null)
+    {
+        parent::__construct(409, $message, $previous);
+    }
+}

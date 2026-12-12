@@ -1,0 +1,71 @@
+{
+  "name": "MedCore ERP - Enterprise Healthcare Platform",
+  "short_name": "MedCore",
+  "description": "Comprehensive Hospital Information System (HIS), Electronic Medical Records (EMR), and Healthcare Management Platform by idiibi.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#ffffff",
+  "theme_color": "#038387",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": ["medical", "health", "productivity", "business"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Dashboard",
+      "short_name": "Dashboard",
+      "description": "Open the main dashboard",
+      "url": "/?page=dashboard",
+      "icons": [{ "src": "/icons/shortcut-dashboard.png", "sizes": "96x96" }]
+    },
+    {
+      "name": "Patients",
+      "short_name": "Patients",
+      "description": "View patient list",
+      "url": "/?page=patients",
+      "icons": [{ "src": "/icons/shortcut-patients.png", "sizes": "96x96" }]
+    },
+    {
+      "name": "Appointments",
+      "short_name": "Appointments",
+      "description": "View appointments",
+      "url": "/?page=appointments",
+      "icons": [{ "src": "/icons/shortcut-appointments.png", "sizes": "96x96" }]
+    }
+  ],
+  "screenshots": [],
+  "prefer_related_applications": false
+}

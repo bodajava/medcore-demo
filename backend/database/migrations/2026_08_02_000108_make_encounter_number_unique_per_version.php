@@ -1,0 +1,24 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::table('encounters', function (Blueprint $table) {
+            $table->dropUnique(['company_id', 'encounter_number']);
+            $table->unique(['company_id', 'encounter_number', 'version'], 'encounters_company_number_version_unique');
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::table('encounters', function (Blueprint $table) {
+            $table->dropUnique('encounters_company_number_version_unique');
+            $table->unique(['company_id', 'encounter_number']);
+        });
+    }
+};

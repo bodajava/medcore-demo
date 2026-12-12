@@ -1,0 +1,10 @@
+# Playwright
+playwright-report/
+test-results/
+playwright/.cache/
+playwright/.auth/
+*.trace.zip
+e2e/e2e_user.json
+screenshots/
+traces/
+screenshot.png
